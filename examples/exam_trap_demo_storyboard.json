@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "cap-theorem-exam-trap",
+  "course": "Distributed Systems",
+  "module": "Consistency & Replication",
+  "title": "CAP Theorem & Bẫy chọn 2 trong 3",
+  "tags": ["CAP", "DistributedSystems", "ExamTrap", "Consistency"],
+  "target_duration_sec": 45,
+  "tts_override": {
+    "voice": null,
+    "speaking_rate": 1.05
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "beat": "hook",
+      "template": "HookCard",
+      "transition_out": "fade",
+      "narration_lines": [
+        {
+          "text": "Đi thi Hệ phân tán, 80% sinh viên mất điểm vì câu hỏi kinh điển về CAP Theorem.",
+          "spoken_text": null,
+          "pause_after_ms": 200,
+          "highlight_step": null,
+          "focus_target": null
+        },
+        {
+          "text": "Liệu có thật là hệ thống phân tán lúc nào cũng chỉ được chọn 2 trong 3?",
+          "spoken_text": null,
+          "pause_after_ms": 220,
+          "highlight_step": null,
+          "focus_target": null
+        }
+      ],
+      "props": {
+        "kicker": "EXAM TRAP • CAP THEOREM",
+        "headline": "CAP có thật là chọn 2 trong 3?",
+        "subheadline": "Cái bẫy kinh điển khiến nhiều bài thi hệ phân tán mất điểm oan",
+        "call_to_action": "Phá bẫy trong 45 giây",
+        "accent": "amber"
+      }
+    },
+    {
+      "id": "s2",
+      "beat": "core",
+      "template": "ExamTrapCard",
+      "transition_out": "slide_left",
+      "narration_lines": [
+        {
+          "text": "Nhiều người nghĩ: hệ thống được chọn CA, bỏ P cho khỏe. Bạn nghĩ câu này sai ở đâu?",
+          "spoken_text": null,
+          "pause_after_ms": 1600,
+          "highlight_step": null,
+          "focus_target": "myth"
+        },
+        {
+          "text": "Sai ở chỗ mạng phân tán thực tế không thể cấm đứt cáp hay rớt gói tin, nên P luôn bắt buộc.",
+          "spoken_text": null,
+          "pause_after_ms": 200,
+          "highlight_step": null,
+          "focus_target": "why"
+        },
+        {
+          "text": "Cơ chế thật là: bình thường vẫn đạt cả C và A; chỉ khi mạng chia cắt mới phải chọn CP như Banking hay AP như Shopping Cart.",
+          "spoken_text": null,
+          "pause_after_ms": 220,
+          "highlight_step": null,
+          "focus_target": "truth"
+        }
+      ],
+      "props": {
+        "title": "Bẫy thi kinh điển về CAP Theorem",
+        "myth_label": "NGỘ NHẬN PHỔ BIẾN",
+        "myth": "Lúc bình thường hệ thống chỉ được chọn 2 trong 3: C, A hoặc P",
+        "truth_label": "CƠ CHẾ THẬT",
+        "truth": "Khi mạng ổn định vẫn đạt cả C và A; chỉ khi Partition mới chọn C hoặc A",
+        "why_it_breaks": "Mạng phân tán thực tế không thể bỏ P vì đứt cáp luôn có thể xảy ra",
+        "real_world_example": "Banking Ledger chọn CP (chặn ghi), Shopping Cart chọn AP (cho thêm giỏ)"
+      }
+    },
+    {
+      "id": "s3",
+      "beat": "core",
+      "template": "ConceptCard",
+      "transition_out": "fade",
+      "narration_lines": [
+        {
+          "text": "Vì thế khi thiết kế hệ thống thật, câu hỏi đúng là: khi mạng đứt, bạn chọn từ chối hay trả dữ liệu cũ?",
+          "spoken_text": null,
+          "pause_after_ms": 180,
+          "highlight_step": null,
+          "focus_target": "summary"
+        },
+        {
+          "text": "Hệ thống CP như etcd hay sổ cái ngân hàng thà báo lỗi còn hơn ghi lệch số dư.",
+          "spoken_text": null,
+          "pause_after_ms": 180,
+          "highlight_step": null,
+          "focus_target": "bullet:0"
+        },
+        {
+          "text": "Ngược lại, hệ thống AP như giỏ hàng e-commerce vẫn nhận request rồi hòa giải sau.",
+          "spoken_text": null,
+          "pause_after_ms": 200,
+          "highlight_step": null,
+          "focus_target": "bullet:1"
+        }
+      ],
+      "props": {
+        "title": "Chọn CP hay AP khi có Partition?",
+        "summary": "CAP chỉ kích hoạt đánh đổi C và A tại đúng thời điểm mạng bị chia cắt.",
+        "bullets": [
+          {
+            "icon": "lock",
+            "text": "CP (etcd, Banking): chặn ghi/đọc lệch để giữ đúng dữ liệu"
+          },
+          {
+            "icon": "bolt",
+            "text": "AP (Cart, DNS): luôn phản hồi rồi đồng bộ hòa giải sau"
+          }
+        ],
+        "code_snippet": null
+      }
+    },
+    {
+      "id": "s4",
+      "beat": "takeaway",
+      "template": "TakeawayCard",
+      "transition_out": "none",
+      "narration_lines": [
+        {
+          "text": "Chốt lại một câu ăn điểm thi: không có hệ thống phân tán CA thuần túy, chỉ có CP hoặc AP khi xảy ra Partition.",
+          "spoken_text": null,
+          "pause_after_ms": 180,
+          "highlight_step": null,
+          "focus_target": "rule"
+        },
+        {
+          "text": "Cứ gặp bài toán tài chính hay khóa phân tán hãy chọn CP; còn đọc hiển thị chịu trễ nhẹ thì chọn AP.",
+          "spoken_text": null,
+          "pause_after_ms": 200,
+          "highlight_step": null,
+          "focus_target": "use"
+        }
+      ],
+      "props": {
+        "title": "Chốt nhanh CAP Theorem",
+        "core_rule": "Không có hệ phân tán CA thuần túy: khi ổn định đạt cả C+A, khi Partition mới chọn CP hay AP.",
+        "when_to_use": [
+          "Chọn CP cho giao dịch tiền, inventory, leader lock",
+          "Chọn AP cho giỏ hàng, feed mạng xã hội, cache"
+        ],
+        "when_to_avoid": [
+          "Đáp án ghi 'bỏ P để lấy C và A' trên mạng phân tán"
+        ],
+        "next_topic_hint": "Tập sau: PACELC mở rộng CAP lúc mạng bình thường ra sao?"
+      }
+    }
+  ]
+}

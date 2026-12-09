@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "db-2pc-blocking",
+  "course": "Distributed Systems",
+  "module": "Transactions",
+  "title": "Two-Phase Commit & Điểm nghẽn Blocking",
+  "tags": ["2PC", "Atomicity", "Database", "DistributedSystems"],
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration_frames": 1320,
+  "total_duration_sec": 44.0,
+  "tts_provider_used": "fixture_preview",
+  "scenes": [
+    {
+      "id": "s1",
+      "beat": "hook",
+      "template": "HookCard",
+      "start_frame": 0,
+      "duration_frames": 200,
+      "transition_out": "fade",
+      "transition_out_frames": 10,
+      "props": {
+        "kicker": "DISTRIBUTED TRANSACTIONS",
+        "headline": "1 Coordinator sập, cả cụm DB treo lock?",
+        "subheadline": "Lỗ hổng blocking kinh điển của giao thức Two-Phase Commit",
+        "call_to_action": "Hiểu trọn cơ chế trong 60 giây",
+        "accent": "rose"
+      },
+      "cues": [
+        {
+          "cue_id": "s1_c01",
+          "text": "Chuyện gì xảy ra nếu Coordinator của 2PC sập đúng lúc đang commit?",
+          "spoken_text": "Chuyện gì xảy ra nếu Coordinator của Two-Phase Commit sập đúng lúc đang commit?",
+          "audio_src": "none",
+          "duration_ms": 2700,
+          "start_frame_in_scene": 6,
+          "audio_duration_frames": 81,
+          "duration_frames": 88,
+          "highlight_step": null
+        },
+        {
+          "cue_id": "s1_c02",
+          "text": "Toàn bộ cụm DB có thể bị treo lock vô thời hạn mà không tự cứu được.",
+          "spoken_text": "Toàn bộ cụm cơ sở dữ liệu có thể bị treo lock vô thời hạn mà không tự cứu được.",
+          "audio_src": "none",
+          "duration_ms": 2800,
+          "start_frame_in_scene": 94,
+          "audio_duration_frames": 84,
+          "duration_frames": 90,
+          "highlight_step": null
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "beat": "core",
+      "template": "FlowDiagram",
+      "start_frame": 190,
+      "duration_frames": 396,
+      "transition_out": "slide_left",
+      "transition_out_frames": 10,
+      "props": {
+        "title": "Luồng Two-Phase Commit (2PC)",
+        "nodes": [
+          {
+            "id": "coord",
+            "label": "Coordinator",
+            "sublabel": "Tx Manager",
+            "kind": "coordinator",
+            "row": 0,
+            "col": 1
+          },
+          {
+            "id": "p1",
+            "label": "DB Orders",
+            "sublabel": "Participant A",
+            "kind": "db",
+            "row": 2,
+            "col": 0
+          },
+          {
+            "id": "p2",
+            "label": "DB Payment",
+            "sublabel": "Participant B",
+            "kind": "db",
+            "row": 2,
+            "col": 2
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "coord",
+            "to": "p1",
+            "label": "1. Prepare",
+            "style": "solid"
+          },
+          {
+            "id": "e2",
+            "from": "coord",
+            "to": "p2",
+            "label": "1. Prepare",
+            "style": "solid"
+          },
+          {
+            "id": "e3",
+            "from": "p1",
+            "to": "coord",
+            "label": "2. Vote Yes",
+            "style": "dashed"
+          },
+          {
+            "id": "e4",
+            "from": "p2",
+            "to": "coord",
+            "label": "2. Vote Yes",
+            "style": "dashed"
+          }
+        ],
+        "steps": [
+          {
+            "step_index": 0,
+            "step_label": "Phase 1: Prepare và giữ lock tài nguyên",
+            "active_nodes": ["coord", "p1", "p2"],
+            "active_edges": ["e1", "e2"],
+            "packet_edges": ["e1", "e2"],
+            "node_states": {
+              "coord": "active",
+              "p1": "locked",
+              "p2": "locked"
+            }
+          },
+          {
+            "step_index": 1,
+            "step_label": "Participant ghi WAL rồi gửi Vote Yes",
+            "active_nodes": ["p1", "p2", "coord"],
+            "active_edges": ["e3", "e4"],
+            "packet_edges": ["e3", "e4"],
+            "node_states": {
+              "coord": "active",
+              "p1": "locked",
+              "p2": "locked"
+            }
+          },
+          {
+            "step_index": 2,
+            "step_label": "Coordinator sập -> DB kẹt lock vô thời hạn",
+            "active_nodes": ["p1", "p2"],
+            "active_edges": [],
+            "packet_edges": [],
+            "node_states": {
+              "coord": "error",
+              "p1": "locked",
+              "p2": "locked"
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "cue_id": "s2_c01",
+          "text": "Ở Phase 1, Coordinator gửi lệnh Prepare tới DB Orders và DB Payment.",
+          "spoken_text": "Ở Phase 1, Coordinator gửi lệnh Prepare tới DB Orders và DB Payment.",
+          "audio_src": "none",
+          "duration_ms": 3600,
+          "start_frame_in_scene": 14,
+          "audio_duration_frames": 108,
+          "duration_frames": 113,
+          "highlight_step": 0
+        },
+        {
+          "cue_id": "s2_c02",
+          "text": "Mỗi Participant khóa dữ liệu, ghi WAL xuống đĩa rồi trả về Vote Yes.",
+          "spoken_text": "Mỗi Participant khóa dữ liệu, ghi Write-Ahead Log xuống đĩa rồi trả về Vote Yes.",
+          "audio_src": "none",
+          "duration_ms": 3800,
+          "start_frame_in_scene": 127,
+          "audio_duration_frames": 114,
+          "duration_frames": 120,
+          "highlight_step": 1
+        },
+        {
+          "cue_id": "s2_c03",
+          "text": "Nhưng nếu Coordinator sập ngay lúc này, các DB kẹt lock vì không biết nên commit hay abort.",
+          "spoken_text": "Nhưng nếu Coordinator sập ngay lúc này, các cơ sở dữ liệu kẹt lock vì không biết nên commit hay abort.",
+          "audio_src": "none",
+          "duration_ms": 4200,
+          "start_frame_in_scene": 247,
+          "audio_duration_frames": 126,
+          "duration_frames": 133,
+          "highlight_step": 2
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "beat": "core",
+      "template": "ConceptCard",
+      "start_frame": 576,
+      "duration_frames": 254,
+      "transition_out": "fade",
+      "transition_out_frames": 10,
+      "props": {
+        "title": "Tại sao không thể tự hủy?",
+        "summary": "Sau khi Vote Yes và ghi WAL, Participant đã hứa không tự ý đổi quyết định.",
+        "bullets": [
+          {
+            "icon": "lock",
+            "text": "Giữ row lock suốt thời gian chờ Coordinator hồi phục"
+          },
+          {
+            "icon": "warning",
+            "text": "Tự abort sẽ phá vỡ Atomicity nếu node khác đã commit"
+          }
+        ],
+        "code_snippet": {
+          "language": "sql",
+          "code": "BEGIN;\nPREPARE TRANSACTION 'tx_42';\n-- Coordinator crash -> lock held!\nCOMMIT PREPARED 'tx_42';",
+          "highlight_lines": [2, 3]
+        }
+      },
+      "cues": [
+        {
+          "cue_id": "s3_c01",
+          "text": "Tại sao Participant không thể tự hủy giao dịch khi mất liên lạc?",
+          "spoken_text": "Tại sao Participant không thể tự hủy giao dịch khi mất liên lạc?",
+          "audio_src": "none",
+          "duration_ms": 3200,
+          "start_frame_in_scene": 14,
+          "audio_duration_frames": 96,
+          "duration_frames": 101,
+          "highlight_step": null
+        },
+        {
+          "cue_id": "s3_c02",
+          "text": "Vì sau lệnh Prepare Transaction, DB đã cam kết chờ lệnh cuối cùng từ Coordinator.",
+          "spoken_text": "Vì sau lệnh Prepare Transaction, cơ sở dữ liệu đã cam kết chờ lệnh cuối cùng từ Coordinator.",
+          "audio_src": "none",
+          "duration_ms": 3900,
+          "start_frame_in_scene": 115,
+          "audio_duration_frames": 117,
+          "duration_frames": 123,
+          "highlight_step": null
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "beat": "tradeoff",
+      "template": "TradeOffSplit",
+      "start_frame": 820,
+      "duration_frames": 275,
+      "transition_out": "fade",
+      "transition_out_frames": 10,
+      "props": {
+        "title": "2PC vs Saga Pattern",
+        "left": {
+          "label": "Two-Phase Commit",
+          "badge": "Strong Consistency",
+          "tone": "pros",
+          "points": [
+            "Đảm bảo ACID chặt chẽ ngay lập tức",
+            "Dễ suy luận logic đọc và ghi",
+            "Giữ lock lâu, dễ nghẽn khi sập node"
+          ]
+        },
+        "right": {
+          "label": "Saga Pattern",
+          "badge": "Eventual Consistency",
+          "tone": "neutral",
+          "points": [
+            "Không giữ distributed lock dài hạn",
+            "Chịu tải cao cho microservices",
+            "Phải tự viết compensating tx"
+          ]
+        },
+        "verdict": "Microservices tải cao chọn Saga; DB nội bộ cần ACID chọn 2PC"
+      },
+      "cues": [
+        {
+          "cue_id": "s4_c01",
+          "text": "So với Saga Pattern, 2PC giữ ACID chặt nhưng đánh đổi độ trễ và khả năng chịu lỗi.",
+          "spoken_text": "So với Saga Pattern, Two-Phase Commit giữ ACID chặt nhưng đánh đổi độ trễ và khả năng chịu lỗi.",
+          "audio_src": "none",
+          "duration_ms": 3800,
+          "start_frame_in_scene": 14,
+          "audio_duration_frames": 114,
+          "duration_frames": 119,
+          "highlight_step": null
+        },
+        {
+          "cue_id": "s4_c02",
+          "text": "Còn Saga không giữ lock phân tán, chịu tải cao nhưng bạn phải tự viết bước bù trừ.",
+          "spoken_text": "Còn Saga không giữ lock phân tán, chịu tải cao nhưng bạn phải tự viết bước bù trừ.",
+          "audio_src": "none",
+          "duration_ms": 4000,
+          "start_frame_in_scene": 133,
+          "audio_duration_frames": 120,
+          "duration_frames": 126,
+          "highlight_step": null
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "beat": "takeaway",
+      "template": "TakeawayCard",
+      "start_frame": 1085,
+      "duration_frames": 235,
+      "transition_out": "none",
+      "transition_out_frames": 0,
+      "props": {
+        "title": "Chốt lại 2PC",
+        "core_rule": "2PC đánh đổi Availability lấy Atomicity tuyệt đối: Coordinator sập là cả hệ thống đứng đợi.",
+        "when_to_use": [
+          "Single-region DB cần ACID chặt",
+          "Tải ghi thấp, mạng nội bộ ổn định"
+        ],
+        "when_to_avoid": [
+          "Microservices đa service hoặc đa region",
+          "Endpoint yêu cầu latency p99 thấp"
+        ],
+        "next_topic_hint": "Tập sau: Saga Pattern giải quyết bài toán này ra sao?"
+      },
+      "cues": [
+        {
+          "cue_id": "s5_c01",
+          "text": "Chốt lại: 2PC đánh đổi Availability lấy Atomicity tuyệt đối.",
+          "spoken_text": "Chốt lại: Two-Phase Commit đánh đổi Availability lấy Atomicity tuyệt đối.",
+          "audio_src": "none",
+          "duration_ms": 3100,
+          "start_frame_in_scene": 14,
+          "audio_duration_frames": 93,
+          "duration_frames": 98,
+          "highlight_step": null
+        },
+        {
+          "cue_id": "s5_c02",
+          "text": "Chỉ dùng cho hệ thống nhỏ, mạng nội bộ ổn định; còn microservices hãy cân nhắc Saga.",
+          "spoken_text": "Chỉ dùng cho hệ thống nhỏ, mạng nội bộ ổn định; còn microservices hãy cân nhắc Saga.",
+          "audio_src": "none",
+          "duration_ms": 3700,
+          "start_frame_in_scene": 112,
+          "audio_duration_frames": 111,
+          "duration_frames": 117,
+          "highlight_step": null
+        }
+      ]
+    }
+  ]
+}

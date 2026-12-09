@@ -1,0 +1,41 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "safe_zone": {
+    "top": 140,
+    "bottom": 340,
+    "left": 72,
+    "right": 72,
+    "subtitle_bottom": 185
+  },
+  "colors": {
+    "bg_primary": "#0B1120",
+    "bg_surface": "#111827",
+    "bg_elevated": "#1E293B",
+    "border_subtle": "#334155",
+    "grid_line": "rgba(148, 163, 184, 0.08)",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#CBD5E1",
+    "text_muted": "#94A3B8",
+    "accents": {
+      "cyan": "#22D3EE",
+      "amber": "#F59E0B",
+      "rose": "#F43F5E",
+      "emerald": "#10B981"
+    },
+    "node_states": {
+      "idle": "#334155",
+      "active": "#22D3EE",
+      "success": "#10B981",
+      "error": "#F43F5E",
+      "locked": "#F59E0B"
+    }
+  },
+  "fonts": {
+    "sans": "Be Vietnam Pro",
+    "mono": "JetBrains Mono"
+  }
+}

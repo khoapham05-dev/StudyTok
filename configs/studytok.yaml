@@ -1,0 +1,30 @@
+video:
+  fps: 30
+  width: 1080
+  height: 1920
+  crf: 24
+  fallback_crf: 28
+  max_video_mb: 48
+  telegram_hard_limit_mb: 50
+  transition_frames: 10
+  entry_pad_first_frames: 6
+  entry_pad_after_transition_frames: 4
+  exit_pad_extra_frames: 6
+  default_pause_after_ms: 150
+
+tts:
+  provider: "auto"
+  gcp_voice: "vi-VN-Chirp3-HD-Aoede"
+  edge_voice: "vi-VN-NamMinhNeural"
+  speaking_rate: 1.0
+  gcp_monthly_warn_chars: 800000
+  gcp_monthly_limit_chars: 1000000
+  edge_inter_cue_delay_sec: 0.4
+  edge_max_retries: 4
+
+paths:
+  outputs_dir: "outputs"
+  studio_dir: "studio"
+  staging_subdir: "public/runs"
+  pronunciation_file: "configs/pronunciation.json"
+  theme_file: "configs/theme.json"

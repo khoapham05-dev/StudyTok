@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "studytok"
+version = "0.1.0"
+description = "Hybrid Coding Agent + Python + Remotion 4 pipeline for 9:16 technical explainer videos"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+  "typer>=0.12.0",
+  "pydantic>=2.7.0",
+  "pyyaml>=6.0.1",
+  "python-dotenv>=1.0.1",
+  "pypdfium2>=4.30.0",
+  "pillow>=10.0.0",
+  "tinytag>=2.0.0",
+  "edge-tts>=6.1.12",
+  "gtts>=2.5.0",
+  "google-cloud-texttospeech>=2.17.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+vieneu = [
+  "vieneu",
+]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+studytok = "studytok.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["engine/studytok"]
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests"]
+pythonpath = ["engine"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["engine"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
